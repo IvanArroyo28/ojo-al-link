@@ -1,20 +1,23 @@
 package io.github.ivanarroyo28.ojoallink.analysis;
+
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
 public class AnalyzeController {
-    @PostMapping ("/api/analyze")      // la anotación para peticiones POST
+
+    private final UrlAnalyzer analyzer;
+
+    // Inyección por constructor: Spring crea el UrlAnalyzer y nos lo entrega.
+    public AnalyzeController(UrlAnalyzer analyzer) {
+        this.analyzer = analyzer;
+    }
+
+    @PostMapping("/api/analyze")
     public AnalysisResult analyze(@Valid @RequestBody AnalyzeRequest request) {
-        return new AnalysisResult(
-                request.url(),       // devolvemos el mismo enlace que llegó
-                Verdict.SAFE,                 // el veredicto "seguro" del enum
-                0,
-                List.of("Análisis aún no implementado")
-        );
+        // El controlador solo recibe y responde; el análisis lo hace UrlAnalyzer.
+        return analyzer.analyze(request.url());
     }
 }
