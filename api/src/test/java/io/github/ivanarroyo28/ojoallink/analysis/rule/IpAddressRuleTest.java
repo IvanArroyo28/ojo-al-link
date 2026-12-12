@@ -30,4 +30,29 @@ class IpAddressRuleTest {
         assertTrue(rule.check(URI.create("https://123tienda.com")).isEmpty());
         assertTrue(rule.check(URI.create("https://1.2.3.4.example.com")).isEmpty());
     }
+
+    @Test
+    void ipAsSingleDecimalNumberIsFlagged() {
+        // 3232235521 = 192.168.0.5 escrita como un solo número
+        assertTrue(rule.check(URI.create("http://3232235521/login")).isPresent());
+    }
+
+    @Test
+    void ipInHexadecimalIsFlagged() {
+        // 0xC0A80001 = 192.168.0.5 en hexadecimal
+        assertTrue(rule.check(URI.create("http://0xC0A80001/login")).isPresent());
+        assertTrue(rule.check(URI.create("http://0xc0a80001/login")).isPresent());
+    }
+
+    @Test
+    void ipWithOctalPartsIsFlagged() {
+        // El navegador lee 010 como 8 (octal): esto abre 8.0.0.1
+        assertTrue(rule.check(URI.create("http://010.0.0.1/login")).isPresent());
+    }
+
+    @Test
+    void domainEndingInLettersIsNotFlagged() {
+        assertTrue(rule.check(URI.create("https://0xcafe.com")).isEmpty());
+        assertTrue(rule.check(URI.create("https://3232235521.co")).isEmpty());
+    }
 }
