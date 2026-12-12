@@ -2,10 +2,12 @@ package io.github.ivanarroyo28.ojoallink.analysis;
 
 import io.github.ivanarroyo28.ojoallink.analysis.rule.Finding;
 import io.github.ivanarroyo28.ojoallink.analysis.rule.HttpsRule;
+import io.github.ivanarroyo28.ojoallink.analysis.rule.InternationalDomainRule;
 import io.github.ivanarroyo28.ojoallink.analysis.rule.IpAddressRule;
 import io.github.ivanarroyo28.ojoallink.analysis.rule.UrlRule;
 import org.junit.jupiter.api.Test;
 
+import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,7 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class UrlAnalyzerTest {
 
     // En el test armamos la lista a mano; en la app real la arma Spring.
-    private final UrlAnalyzer analyzer = new UrlAnalyzer(List.of(new HttpsRule(), new IpAddressRule()));
+    private final UrlAnalyzer analyzer = new UrlAnalyzer(
+            List.of(new HttpsRule(), new IpAddressRule(), new InternationalDomainRule()));
 
     @Test
     void cleanHttpsLinkIsSafe() {
@@ -63,5 +66,42 @@ class UrlAnalyzerTest {
         UrlAnalyzer withBigRules = new UrlAnalyzer(List.of(big, big));
 
         assertEquals(100, withBigRules.analyze("https://example.com").score());
+    }
+
+    @Test
+    void accentedDomainIsAnalyzedInsteadOfRejected() {
+        // Antes esto lanzaba InvalidUrlException: java.net.URI no acepta tildes en el dominio.
+        AnalysisResult result = analyzer.analyze("https://bancolombía.com/login");
+
+        assertEquals(Verdict.SUSPICIOUS, result.verdict());
+        assertEquals(30, result.score());
+        assertEquals("https://bancolombía.com/login", result.url()); // devolvemos lo que escribió el usuario
+    }
+
+    @Test
+    void accentedDomainIsConvertedToPunycode() {
+        URI uri = UrlAnalyzer.parse("https://bancolombía.com/login?x=1");
+
+        assertEquals("xn--bancolomba-s8a.com", uri.getHost());
+        assertEquals("/login", uri.getPath());
+        assertEquals("x=1", uri.getQuery());
+    }
+
+    @Test
+    void accentedDomainKeepsUserInfoAndPort() {
+        URI uri = UrlAnalyzer.parse("https://pepe@nequí.com.co:8443/");
+
+        assertEquals("xn--nequ-ypa.com.co", uri.getHost());
+        assertEquals("pepe", uri.getUserInfo());
+        assertEquals(8443, uri.getPort());
+    }
+
+    @Test
+    void accentedDomainWithoutSchemeIsAlsoAccepted() {
+        AnalysisResult result = analyzer.analyze("bancolombía.com");
+
+        // 20 por no tener HTTPS + 30 por letras especiales
+        assertEquals(50, result.score());
+        assertEquals(Verdict.SUSPICIOUS, result.verdict());
     }
 }

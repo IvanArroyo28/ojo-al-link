@@ -4,6 +4,7 @@ import io.github.ivanarroyo28.ojoallink.analysis.rule.Finding;
 import io.github.ivanarroyo28.ojoallink.analysis.rule.UrlRule;
 import org.springframework.stereotype.Service;
 
+import java.net.IDN;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
@@ -61,11 +62,46 @@ public class UrlAnalyzer {
         try {
             URI uri = new URI(text);
             if (uri.getHost() == null) {
+                // Puede ser un dominio con tildes u otros alfabetos: intentamos pasarlo a ASCII.
+                uri = withAsciiHost(uri);
+            }
+            if (uri.getHost() == null) {
                 throw new InvalidUrlException();
             }
             return uri;
-        } catch (URISyntaxException e) {
+        } catch (URISyntaxException | IllegalArgumentException e) {
+            // IllegalArgumentException: IDN no pudo convertir el dominio o el puerto no es un número.
             throw new InvalidUrlException();
         }
+    }
+
+    /**
+     * java.net.URI solo acepta dominios en ASCII. Con "bancolombía.com" no da error,
+     * pero getHost() devuelve null y nos quedamos sin dominio que revisar.
+     * Los navegadores sí abren esos enlaces: convierten el dominio a "punycode"
+     * (bancolombía.com → xn--bancolomba-s8a.com). Aquí hacemos lo mismo con IDN.toASCII.
+     */
+    private static URI withAsciiHost(URI uri) throws URISyntaxException {
+        String authority = uri.getAuthority(); // [usuario@]dominio[:puerto]
+        if (authority == null) {
+            return uri;
+        }
+
+        String userInfo = null;
+        int at = authority.lastIndexOf('@');
+        if (at >= 0) {
+            userInfo = authority.substring(0, at);
+            authority = authority.substring(at + 1);
+        }
+
+        int port = -1;
+        int colon = authority.lastIndexOf(':');
+        if (colon >= 0) {
+            port = Integer.parseInt(authority.substring(colon + 1));
+            authority = authority.substring(0, colon);
+        }
+
+        String asciiHost = IDN.toASCII(authority);
+        return new URI(uri.getScheme(), userInfo, asciiHost, port, uri.getPath(), uri.getQuery(), uri.getFragment());
     }
 }
