@@ -104,4 +104,13 @@ class UrlAnalyzerTest {
         assertEquals(50, result.score());
         assertEquals(Verdict.SUSPICIOUS, result.verdict());
     }
+
+    @Test
+    void ipWrittenAsOneNumberIsDangerous() {
+        // Antes salía SAFE con 20 puntos: solo contaba la falta de HTTPS.
+        AnalysisResult result = analyzer.analyze("http://3232235521/login");
+
+        assertEquals(Verdict.DANGEROUS, result.verdict());
+        assertEquals(60, result.score());
+    }
 }
