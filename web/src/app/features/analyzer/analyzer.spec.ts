@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Subject, throwError } from 'rxjs';
 import { AnalysisService } from '../../core/analysis.service';
 import { AnalysisResult } from '../../models/analysis-result';
-import { Analyzer, EMPTY_URL } from './analyzer';
+import { Analyzer, EMPTY_URL, EXAMPLES } from './analyzer';
 
 describe('Analyzer', () => {
   let responses: Subject<AnalysisResult>;
@@ -72,5 +72,15 @@ describe('Analyzer', () => {
     expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
       'El enlace no tiene un formato válido',
     );
+  });
+
+  it('un ejemplo llena el campo y lo analiza', async () => {
+    const fixture = setup();
+    const firstExample = fixture.nativeElement.querySelector('button.example') as HTMLButtonElement;
+    firstExample.click();
+    await fixture.whenStable();
+
+    expect(analyzeSpy).toHaveBeenCalledWith(EXAMPLES[0].url);
+    expect((fixture.nativeElement.querySelector('input') as HTMLInputElement).value).toBe(EXAMPLES[0].url);
   });
 });
