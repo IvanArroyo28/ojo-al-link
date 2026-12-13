@@ -23,6 +23,6 @@
 
 <section aria-live="polite">
   @if (result(); as r) {
-    <p class="verdict">{{ r.verdict }} · {{ r.score }}/100</p>
+    <app-result-card [result]="r" />
   }
 </section>
