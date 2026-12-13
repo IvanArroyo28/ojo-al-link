@@ -1,59 +1,43 @@
 # Ojo al Link: web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Pantalla en Angular para revisar si un enlace parece phishing. Le pregunta a la API de `../api`.
 
-## Development server
+## Qué necesitas
 
-To start a local development server, run:
+- Node.js 24 LTS (sirve 22.22 o más nuevo). Revisa con `node -v`.
+- La API corriendo en el puerto 8080.
 
-```bash
-ng serve
+## Cómo correrla
+
+En una terminal, la API:
+
+```
+cd api
+.\mvnw.cmd spring-boot:run
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+En otra terminal, la web:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+cd web
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre http://localhost:4200. El archivo `src/proxy.conf.json` manda las llamadas a `/api` al puerto 8080, así que no hace falta configurar nada más.
 
-```bash
-ng generate --help
+## Pruebas
+
+```
+npm test
 ```
 
-## Building
+Usa Vitest. Las pruebas no necesitan la API encendida: usan respuestas falsas.
 
-To build the project run:
+## Cómo está organizada
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/models/`: los tipos que copian la respuesta de la API.
+- `src/app/core/analysis.service.ts`: el único que llama a la API.
+- `src/app/features/analyzer/`: la pantalla con el formulario y los ejemplos.
+- `src/app/features/result-card/`: la tarjeta del resultado.
+- `src/app/shared/`: el veredicto y la barra del puntaje.

@@ -21,6 +21,19 @@
   }
 </form>
 
+<div class="examples">
+  <p id="examples-title">¿No tienes uno a mano? Prueba con:</p>
+  <ul aria-labelledby="examples-title">
+    @for (example of examples; track example.url) {
+      <li>
+        <button type="button" class="example" [disabled]="loading()" (click)="tryExample(example.url)">
+          {{ example.label }}
+        </button>
+      </li>
+    }
+  </ul>
+</div>
+
 <section aria-live="polite">
   @if (result(); as r) {
     <app-result-card [result]="r" />

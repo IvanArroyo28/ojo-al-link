@@ -4,6 +4,14 @@ import { AnalysisService } from '../../core/analysis.service';
 import { AnalysisResult } from '../../models/analysis-result';
 import { ResultCard } from '../result-card/result-card';
 
+// Enlaces para probar con un clic. Los falsos usan el dominio reservado .example, que no existe.
+export const EXAMPLES = [
+  { label: 'Banco real', url: 'https://www.bancolombia.com' },
+  { label: 'Acortador', url: 'https://bit.ly/3abcXYZ' },
+  { label: 'Marca falsa', url: 'https://bancolombia-seguro.example/login' },
+  { label: 'Truco de la @', url: 'http://bancolombia.com@pagina-falsa.example' },
+];
+
 export const EMPTY_URL = 'Escribe o pega un enlace para analizarlo.';
 
 /**
@@ -22,9 +30,15 @@ export class Analyzer {
   readonly form = new FormGroup({
     url: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
+  readonly examples = EXAMPLES;
   readonly loading = signal(false);
   readonly result = signal<AnalysisResult | null>(null);
   readonly error = signal<string | null>(null);
+
+  tryExample(url: string): void {
+    this.form.controls.url.setValue(url);
+    this.analyze();
+  }
 
   analyze(): void {
     const value = this.form.controls.url.value.trim();
