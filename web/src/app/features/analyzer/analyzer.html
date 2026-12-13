@@ -1,0 +1,28 @@
+<form class="search" [formGroup]="form" (ngSubmit)="analyze()">
+  <label for="url">Enlace</label>
+  <div class="row">
+    <input
+      id="url"
+      type="text"
+      inputmode="url"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="https://..."
+      formControlName="url"
+      [attr.aria-invalid]="error() ? true : null"
+      [attr.aria-describedby]="error() ? 'url-error' : null"
+    />
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Analizando…' : 'Analizar' }}
+    </button>
+  </div>
+  @if (error()) {
+    <p id="url-error" class="error" role="alert">{{ error() }}</p>
+  }
+</form>
+
+<section aria-live="polite">
+  @if (result(); as r) {
+    <p class="verdict">{{ r.verdict }} · {{ r.score }}/100</p>
+  }
+</section>

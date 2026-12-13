@@ -1,0 +1,44 @@
+.search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem;
+  font: inherit;
+  border: 1px solid #8a8f98;
+  border-radius: 0.5rem;
+}
+
+input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+button {
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #1d4ed8;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.error {
+  color: #b42318;
+  margin: 0.5rem 0 0;
+}
