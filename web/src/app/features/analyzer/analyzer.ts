@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AnalysisService } from '../../core/analysis.service';
 import { AnalysisResult } from '../../models/analysis-result';
+import { ResultCard } from '../result-card/result-card';
 
 export const EMPTY_URL = 'Escribe o pega un enlace para analizarlo.';
 
@@ -11,7 +12,7 @@ export const EMPTY_URL = 'Escribe o pega un enlace para analizarlo.';
  */
 @Component({
   selector: 'app-analyzer',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ResultCard],
   templateUrl: './analyzer.html',
   styleUrl: './analyzer.css',
 })

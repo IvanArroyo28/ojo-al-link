@@ -1,0 +1,43 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.safe {
+  color: #067647;
+  background: #ecfdf3;
+}
+.safe .icon {
+  background: #067647;
+}
+
+.suspicious {
+  color: #93370d;
+  background: #fffaeb;
+}
+.suspicious .icon {
+  background: #b54708;
+}
+
+.dangerous {
+  color: #b42318;
+  background: #fef3f2;
+}
+.dangerous .icon {
+  background: #b42318;
+}
