@@ -1,0 +1,15 @@
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.lead {
+  margin: 0 0 2rem;
+  color: #475467;
+}

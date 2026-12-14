@@ -1,0 +1,22 @@
+<article class="card">
+  <h2 class="visually-hidden">Resultado</h2>
+  <app-verdict-badge [verdict]="result().verdict" />
+
+  <!-- El enlace va como texto, nunca como link: no queremos que alguien lo abra por error. -->
+  <p class="url"><span>Enlace revisado:</span> <code>{{ result().url }}</code></p>
+
+  <app-score-meter [score]="result().score" />
+
+  @if (result().reasons.length > 0) {
+    <h3>Por qué</h3>
+    <ul>
+      @for (reason of result().reasons; track $index) {
+        <li>{{ reason }}</li>
+      }
+    </ul>
+  } @else {
+    <p class="none">No encontramos señales de riesgo en este enlace.</p>
+  }
+
+  <p class="note">Esto es una ayuda, no una garantía. Si algo te parece raro, no abras el enlace.</p>
+</article>
