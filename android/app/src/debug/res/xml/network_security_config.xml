@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Solo en la versión debug: permite http sin cifrar para hablar con la API en tu PC
+    (http://10.0.2.2:8080 en el emulador). Este archivo reemplaza al de src/main mientras desarrollas;
+    la versión release sigue exigiendo HTTPS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
