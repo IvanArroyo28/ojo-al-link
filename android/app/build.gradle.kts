@@ -8,10 +8,10 @@ plugins {
 
 android {
     namespace = "io.github.ivanarroyo28.ojoallink"
+    // Se compila contra Android 17 (API 37) porque core-ktx 1.19, lifecycle 2.11 y OkHttp 5.5 lo piden.
+    // targetSdk sigue en 36: compilar con una API nueva no cambia cómo se comporta la app.
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version = release(37)
     }
 
     defaultConfig {
