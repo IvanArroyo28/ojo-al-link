@@ -1,5 +1,6 @@
 package io.github.ivanarroyo28.ojoallink
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,6 +26,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Solo la primera vez: si giras el teléfono, el ViewModel ya tiene el resultado.
+        if (savedInstanceState == null) handleSharedLink(intent)
         setContent {
             OjoAlLinkTheme {
                 // collectAsStateWithLifecycle deja de escuchar cuando la app no está en pantalla.
@@ -40,5 +43,17 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    // Si la app ya estaba abierta, el nuevo enlace compartido llega por aquí.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleSharedLink(intent)
+    }
+
+    private fun handleSharedLink(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_SEND) return
+        val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
+        viewModel.onSharedText(text)
     }
 }

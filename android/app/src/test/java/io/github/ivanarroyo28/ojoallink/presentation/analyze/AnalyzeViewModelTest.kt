@@ -109,4 +109,16 @@ class AnalyzeViewModelTest {
         assertEquals("https://bit.ly/x", repo.receivedUrl)
         assertEquals(result, vm.uiState.value.result)
     }
+
+    @Test
+    fun `un texto compartido se analiza solo con su enlace`() = runTest {
+        val repo = FakeRepository(AnalysisOutcome.Success(result))
+        val vm = viewModel(AnalysisOutcome.Success(result), repo)
+
+        vm.onSharedText("Mira esto https://bit.ly/x !")
+        advanceUntilIdle()
+
+        assertEquals("https://bit.ly/x", vm.uiState.value.url)
+        assertEquals("https://bit.ly/x", repo.receivedUrl)
+    }
 }

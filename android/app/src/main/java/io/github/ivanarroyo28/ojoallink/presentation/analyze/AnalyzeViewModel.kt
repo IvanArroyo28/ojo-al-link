@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.ivanarroyo28.ojoallink.domain.model.AnalysisOutcome
 import io.github.ivanarroyo28.ojoallink.domain.usecase.AnalyzeUrlUseCase
+import io.github.ivanarroyo28.ojoallink.presentation.share.extractLink
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,5 +53,10 @@ class AnalyzeViewModel @Inject constructor(
     fun analyzeExample(url: String) {
         onUrlChange(url)
         analyze()
+    }
+
+    // Texto que llegó desde otra app con "Compartir": sacamos el enlace y lo analizamos.
+    fun onSharedText(text: String) {
+        analyzeExample(extractLink(text))
     }
 }
