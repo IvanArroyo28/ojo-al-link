@@ -1,7 +1,5 @@
-@"
 .gradle/
 .kotlin/
 build/
 local.properties
 captures/
-"@ | Set-Content android\.gitignore
