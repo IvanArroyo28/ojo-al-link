@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Ojo al Link</string>
+
+    <string name="analyze_title">¿Este enlace es seguro?</string>
+    <string name="analyze_intro">Pega un enlace que te llegó por mensaje o correo y revisamos si tiene señales de phishing.</string>
+    <string name="analyze_url_label">Enlace</string>
+    <string name="analyze_button">Analizar</string>
+    <string name="analyze_loading">Analizando…</string>
+    <string name="examples_title">¿No tienes uno a mano? Prueba con:</string>
+
+    <string name="result_score">Puntaje de riesgo: %1$d de 100</string>
+    <string name="result_reasons">Por qué</string>
+
+    <string name="verdict_safe">Parece seguro</string>
+    <string name="verdict_suspicious">Sospechoso</string>
+    <string name="verdict_dangerous">Peligroso</string>
+
+    <string name="error_empty_url">Escribe o pega un enlace para analizarlo.</string>
+    <string name="error_no_connection">No pudimos conectar con la API. Revisa que esté encendida y que el teléfono tenga red.</string>
+    <string name="error_unknown">No pudimos analizar el enlace. Intenta de nuevo.</string>
+</resources>

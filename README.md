@@ -5,7 +5,7 @@ Detector de enlaces sospechosos (phishing): API en Spring Boot, web en Angular y
 
 - [`api/`](api): API en Java 21 y Spring Boot. Recibe un enlace en `POST /api/analyze` y responde un veredicto (seguro, sospechoso o peligroso), un puntaje de 0 a 100 y las razones.
 - [`web/`](web/README.md): pantalla en Angular 22 que usa la API.
-- `android/`: la app, más adelante.
+- [`android/`](android/README.md): app en Kotlin y Jetpack Compose. Analiza enlaces que pegas o que compartes desde otras apps.
 
 ## Qué revisa
 
