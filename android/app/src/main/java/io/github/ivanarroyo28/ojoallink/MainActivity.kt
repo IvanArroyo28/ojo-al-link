@@ -4,46 +4,41 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.ivanarroyo28.ojoallink.presentation.analyze.AnalyzeScreen
+import io.github.ivanarroyo28.ojoallink.presentation.analyze.AnalyzeViewModel
 import io.github.ivanarroyo28.ojoallink.ui.theme.OjoAlLinkTheme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    // Hilt crea el ViewModel con su caso de uso ya listo.
+    private val viewModel: AnalyzeViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             OjoAlLinkTheme {
+                // collectAsStateWithLifecycle deja de escuchar cuando la app no está en pantalla.
+                val state by viewModel.uiState.collectAsStateWithLifecycle()
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                    AnalyzeScreen(
+                        state = state,
+                        onUrlChange = viewModel::onUrlChange,
+                        onAnalyze = viewModel::analyze,
+                        onExample = viewModel::analyzeExample,
+                        modifier = Modifier.padding(innerPadding),
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    OjoAlLinkTheme {
-        Greeting("Android")
     }
 }
