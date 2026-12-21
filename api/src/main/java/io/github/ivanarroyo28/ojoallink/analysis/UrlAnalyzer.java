@@ -101,6 +101,64 @@ public class UrlAnalyzer {
     }
 
     /**
+     * Lee el host como lo hace el navegador y, si es una IPv4, la devuelve en su forma normal "a.b.c.d".
+     *   127.1          → 127.0.0.1   (forma corta: la última parte llena los bytes que faltan)
+     *   0xc0.0xa8.0.5  → 192.168.0.5 (partes en hexadecimal)
+     *   0300.0250.0.5  → 192.168.0.5 (partes en octal: empiezan con 0)
+     * Devuelve null si no es una IP (es un dominio).
+     * Lanza IllegalArgumentException si parece IP pero es imposible (999.999.999.999); parse lo vuelve 400.
+     */
+    static String normalizeIpv4(String host) {
+        String[] parts = host.split("\\.", -1);
+        if (parts.length > 4) {
+            return null;
+        }
+
+        long[] numbers = new long[parts.length];
+        for (int i = 0; i < parts.length; i++) {
+            Long number = parseIpPart(parts[i]);
+            if (number == null) {
+                return null; // una parte no es número: es un dominio
+            }
+            numbers[i] = number;
+        }
+
+        int last = numbers.length - 1;
+        for (int i = 0; i < last; i++) {
+            if (numbers[i] > 255) {
+                throw new IllegalArgumentException("Parte de IP mayor que 255");
+            }
+        }
+        // La última parte ocupa los bytes que faltan: con 2 partes, 3 bytes; con 4 partes, 1 byte.
+        int bytesLeft = 4 - last;
+        if (numbers[last] >= 1L << (8 * bytesLeft)) {
+            throw new IllegalArgumentException("La última parte de la IP es muy grande");
+        }
+
+        long value = numbers[last];
+        for (int i = 0; i < last; i++) {
+            value += numbers[i] << (8 * (3 - i));
+        }
+        return (value >> 24 & 255) + "." + (value >> 16 & 255) + "." + (value >> 8 & 255) + "." + (value & 255);
+    }
+
+    // "0x1f" → 31 (hexadecimal), "010" → 8 (octal), "10" → 10. Si no es número, null.
+    private static Long parseIpPart(String part) {
+        String p = part.toLowerCase();
+        try {
+            if (p.startsWith("0x")) {
+                return p.length() == 2 ? 0L : Long.parseLong(p.substring(2), 16);
+            }
+            if (p.length() > 1 && p.startsWith("0")) {
+                return Long.parseLong(p.substring(1), 8);
+            }
+            return Long.parseLong(p);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    /**
      * java.net.URI solo acepta dominios en ASCII. Con "bancolombía.com" no da error,
      * pero getHost() devuelve null y nos quedamos sin dominio que revisar.
      * Los navegadores sí abren esos enlaces: convierten el dominio a "punycode"
@@ -126,7 +184,10 @@ public class UrlAnalyzer {
             authority = authority.substring(0, colon);
         }
 
-        String asciiHost = IDN.toASCII(authority);
+        // "192.168.0.5." con punto final es la misma dirección que "192.168.0.5".
+        String host = authority.endsWith(".") ? authority.substring(0, authority.length() - 1) : authority;
+        String ip = normalizeIpv4(host);
+        String asciiHost = ip != null ? ip : IDN.toASCII(host);
         return new URI(uri.getScheme(), userInfo, asciiHost, port, uri.getPath(), uri.getQuery(), uri.getFragment());
     }
 }
