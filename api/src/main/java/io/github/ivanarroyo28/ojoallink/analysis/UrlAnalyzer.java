@@ -25,6 +25,12 @@ public class UrlAnalyzer {
     // "https://", "http://", "ftp://"... al inicio del texto
     private static final Pattern HAS_SCHEME = Pattern.compile("^[a-zA-Z][a-zA-Z0-9+.-]*://");
 
+    // Final de un dominio de internet: 2 o más letras (com, co, shop) o punycode (xn--p1ai).
+    private static final Pattern TOP_LEVEL = Pattern.compile("^([a-z]{2,}|xn--[a-z0-9-]+)$");
+
+    // Última parte con forma de número (192.168.0.5, 3232235521, 0xC0A80001): eso es una IP.
+    private static final Pattern NUMERIC_LABEL = Pattern.compile("^(\\d+|0x[0-9a-f]*)$");
+
     private final List<UrlRule> rules;
 
     // Spring busca todas las clases @Component que implementan UrlRule y las pasa aquí.
@@ -65,7 +71,7 @@ public class UrlAnalyzer {
                 // Puede ser un dominio con tildes u otros alfabetos: intentamos pasarlo a ASCII.
                 uri = withAsciiHost(uri);
             }
-            if (uri.getHost() == null) {
+            if (uri.getHost() == null || !looksLikeInternetHost(uri.getHost())) {
                 throw new InvalidUrlException();
             }
             return uri;
@@ -73,6 +79,25 @@ public class UrlAnalyzer {
             // IllegalArgumentException: IDN no pudo convertir el dominio o el puerto no es un número.
             throw new InvalidUrlException();
         }
+    }
+
+    /**
+     * ¿Este host puede existir en internet? "hola" o "localhost" no: no tienen final (.com, .co...).
+     * Las IP sí pasan; de marcarlas como peligrosas se encarga IpAddressRule.
+     */
+    static boolean looksLikeInternetHost(String host) {
+        if (host.startsWith("[")) {
+            return true; // IPv6: URI la entrega entre corchetes, [::1]
+        }
+        String name = host.toLowerCase();
+        if (name.endsWith(".")) {
+            name = name.substring(0, name.length() - 1); // "google.com." es lo mismo que "google.com"
+        }
+        String lastLabel = name.substring(name.lastIndexOf('.') + 1);
+        if (NUMERIC_LABEL.matcher(lastLabel).matches()) {
+            return true; // es una IP
+        }
+        return name.contains(".") && TOP_LEVEL.matcher(lastLabel).matches();
     }
 
     /**
