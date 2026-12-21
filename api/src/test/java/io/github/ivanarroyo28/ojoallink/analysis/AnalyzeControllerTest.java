@@ -72,4 +72,13 @@ class AnalyzeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.verdict").value("SUSPICIOUS"));
     }
+
+    @Test
+    void wordWithoutDomainEndingReturns400() throws Exception {
+        mockMvc.perform(post("/api/analyze")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"url\":\"hola\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(InvalidUrlException.MESSAGE));
+    }
 }
