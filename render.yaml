@@ -1,0 +1,7 @@
+# Configuración para publicar en Render (https://render.com) con "New > Blueprint".
+services:
+  - type: web
+    name: ojo-al-link
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health

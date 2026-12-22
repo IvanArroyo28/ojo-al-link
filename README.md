@@ -11,6 +11,12 @@ Detector de enlaces sospechosos (phishing): API en Spring Boot, web en Angular y
 
 HTTPS, IP en vez de dominio, dominios internacionales (punycode), acortadores, imitación de marcas, el truco de la @ y enlaces con forma rara (muy largos, con muchos subdominios o guiones).
 
+## Cómo está publicado
+
+El `Dockerfile` de la raíz compila la web y la mete dentro de la API, así que todo queda en una sola dirección: la página en `/` y la API en `/api`. `render.yaml` tiene la configuración para publicarlo en Render, que vuelve a publicar con cada cambio en `main`.
+
+En cada pull request, GitHub Actions corre las pruebas de la API, la web y Android, y comprueba que la imagen de Docker arranque.
+
 ## Cómo correrlo
 
 Mira [web/README.md](web/README.md): ahí están los pasos para levantar la API y la web juntas.

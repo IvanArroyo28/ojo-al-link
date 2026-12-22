@@ -32,7 +32,8 @@ object NetworkModule {
     fun provideOkHttpClient(): OkHttpClient =
         OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
+            // El hosting gratis apaga la API si nadie la usa y tarda cerca de un minuto en despertar.
+            .readTimeout(90, TimeUnit.SECONDS)
             .build()
 
     // La dirección de la API viene de BuildConfig, que se arma en app/build.gradle.kts.

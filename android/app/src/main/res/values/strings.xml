@@ -16,6 +16,6 @@
     <string name="verdict_dangerous">Peligroso</string>
 
     <string name="error_empty_url">Escribe o pega un enlace para analizarlo.</string>
-    <string name="error_no_connection">No pudimos conectar con la API. Revisa que esté encendida y que el teléfono tenga red.</string>
+    <string name="error_no_connection">No pudimos conectar. Revisa tu internet e intenta de nuevo en un minuto.</string>
     <string name="error_unknown">No pudimos analizar el enlace. Intenta de nuevo.</string>
 </resources>
