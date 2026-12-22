@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { finalize } from 'rxjs';
 import { AnalysisService } from '../../core/analysis.service';
 import { AnalysisResult } from '../../models/analysis-result';
 import { ResultCard } from '../result-card/result-card';
@@ -11,6 +12,9 @@ export const EXAMPLES = [
   { label: 'Marca falsa', url: 'https://bancolombia-seguro.example/login' },
   { label: 'Truco de la @', url: 'http://bancolombia.com@pagina-falsa.example' },
 ];
+
+// Después de este tiempo avisamos que el hosting gratis está despertando.
+export const SLOW_AFTER_MS = 4000;
 
 export const EMPTY_URL = 'Escribe o pega un enlace para analizarlo.';
 
@@ -32,6 +36,7 @@ export class Analyzer {
   });
   readonly examples = EXAMPLES;
   readonly loading = signal(false);
+  readonly slow = signal(false);
   readonly result = signal<AnalysisResult | null>(null);
   readonly error = signal<string | null>(null);
 
@@ -52,7 +57,13 @@ export class Analyzer {
     this.error.set(null);
     this.result.set(null);
 
-    this.service.analyze(value).subscribe({
+    const slowTimer = setTimeout(() => this.slow.set(true), SLOW_AFTER_MS);
+    const done = finalize<AnalysisResult>(() => {
+      clearTimeout(slowTimer);
+      this.slow.set(false);
+    });
+
+    this.service.analyze(value).pipe(done).subscribe({
       next: (result) => {
         this.result.set(result);
         this.loading.set(false);

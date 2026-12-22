@@ -1,40 +1,48 @@
-<form class="search" [formGroup]="form" (ngSubmit)="analyze()">
-  <label for="url">Enlace</label>
-  <div class="row">
-    <input
-      id="url"
-      type="text"
-      inputmode="url"
-      autocomplete="off"
-      spellcheck="false"
-      placeholder="https://..."
-      formControlName="url"
-      [attr.aria-invalid]="error() ? true : null"
-      [attr.aria-describedby]="error() ? 'url-error' : null"
-    />
-    <button type="submit" [disabled]="loading()">
-      {{ loading() ? 'Analizando…' : 'Analizar' }}
-    </button>
-  </div>
-  @if (error()) {
-    <p id="url-error" class="error" role="alert">{{ error() }}</p>
-  }
-</form>
-
-<div class="examples">
-  <p id="examples-title">¿No tienes uno a mano? Prueba con:</p>
-  <ul aria-labelledby="examples-title">
-    @for (example of examples; track example.url) {
-      <li>
-        <button type="button" class="example" [disabled]="loading()" (click)="tryExample(example.url)">
-          {{ example.label }}
+<div class="ask">
+  <div class="column">
+    <form class="search" [formGroup]="form" (ngSubmit)="analyze()" [attr.aria-busy]="loading()">
+      <label for="url">Enlace</label>
+      <div class="row">
+        <input
+          id="url"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="https://..."
+          formControlName="url"
+          [attr.aria-invalid]="error() ? true : null"
+          [attr.aria-describedby]="error() ? 'url-error' : null"
+        />
+        <button type="submit" [disabled]="loading()">
+          {{ loading() ? 'Analizando…' : 'Analizar' }}
         </button>
-      </li>
-    }
-  </ul>
+      </div>
+      @if (error()) {
+        <p id="url-error" class="error" role="alert">{{ error() }}</p>
+      }
+      @if (slow()) {
+        <p class="slow" role="status">El servidor estaba dormido y está despertando. Puede tardar cerca de un minuto.</p>
+      }
+    </form>
+
+    <div class="examples">
+      <p id="examples-title">¿No tienes uno a mano? Prueba con:</p>
+      <ul aria-labelledby="examples-title">
+        @for (example of examples; track example.url) {
+          <li>
+            <button type="button" class="example" [disabled]="loading()" (click)="tryExample(example.url)">
+              {{ example.label }}
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
 </div>
 
-<section aria-live="polite">
+<section class="column" aria-live="polite">
   @if (result(); as r) {
     <app-result-card [result]="r" />
   }
