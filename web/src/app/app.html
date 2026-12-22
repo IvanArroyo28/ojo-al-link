@@ -1,5 +1,33 @@
+<header>
+  <div class="column">
+    <h1>
+      <span class="visually-hidden">Ojo al Link</span>
+      <span class="wordmark" aria-hidden="true"><app-eye />jo al Link</span>
+    </h1>
+    <p class="lead">Pega el enlace que te llegó y mira a dónde te lleva de verdad, antes de abrirlo.</p>
+  </div>
+</header>
+
 <main>
-  <h1>Ojo al Link</h1>
-  <p class="lead">Pega un enlace y te digo si parece phishing antes de que lo abras.</p>
   <app-analyzer />
+
+  <section class="column checks" aria-labelledby="checks-title">
+    <h2 id="checks-title">En qué se fija</h2>
+    <dl>
+      @for (check of checks; track check.name) {
+        <div>
+          <dt>{{ check.name }}</dt>
+          <dd>{{ check.detail }}</dd>
+        </div>
+      }
+    </dl>
+    <p class="how">Ojo al Link no abre el enlace: solo lee cómo está escrito.</p>
+  </section>
 </main>
+
+<footer>
+  <p class="column">
+    Hecho por Ivan Arroyo en Cartagena, Colombia.
+    <a href="https://github.com/IvanArroyo28/ojo-al-link">Ver el código en GitHub</a>
+  </p>
+</footer>

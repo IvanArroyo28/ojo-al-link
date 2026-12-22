@@ -1,19 +1,27 @@
-<article class="card">
-  <h2 class="visually-hidden">Resultado</h2>
-  <app-verdict-badge [verdict]="result().verdict" />
+<article [class]="result().verdict.toLowerCase()">
+  <header>
+    <h2 class="visually-hidden">Resultado</h2>
+    <app-verdict-badge [verdict]="result().verdict" />
+    <p class="advice">{{ advice() }}</p>
+  </header>
 
   <!-- El enlace va como texto, nunca como link: no queremos que alguien lo abra por error. -->
-  <p class="url"><span>Enlace revisado:</span> <code>{{ result().url }}</code></p>
+  <div class="link">
+    <h3>Te lleva a</h3>
+    <code>{{ link().before }}<strong>{{ link().host }}</strong>{{ link().after }}</code>
+  </div>
 
   <app-score-meter [score]="result().score" />
 
   @if (result().reasons.length > 0) {
-    <h3>Por qué</h3>
-    <ul>
-      @for (reason of result().reasons; track $index) {
-        <li>{{ reason }}</li>
-      }
-    </ul>
+    <div>
+      <h3>Por qué</h3>
+      <ul>
+        @for (reason of result().reasons; track $index) {
+          <li>{{ reason }}</li>
+        }
+      </ul>
+    </div>
   } @else {
     <p class="none">No encontramos señales de riesgo en este enlace.</p>
   }
