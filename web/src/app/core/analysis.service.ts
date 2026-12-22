@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { AnalysisResult } from '../models/analysis-result';
 
-export const GENERIC_ERROR = 'No pudimos analizar el enlace. Revisa que la API esté encendida e intenta de nuevo.';
+export const GENERIC_ERROR = 'No pudimos analizar el enlace. Espera un minuto e intenta de nuevo.';
 
 /**
  * El único lugar de la web que sabe cómo hablar con la API.
