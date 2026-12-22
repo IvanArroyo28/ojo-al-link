@@ -33,6 +33,10 @@ ojoallink.apiUrl=http://192.168.1.10:8080/
 
 El teléfono y el PC deben estar en la misma red, y el firewall de Windows debe dejar pasar el puerto 8080. La dirección tiene que terminar en `/`.
 
+### La versión release
+
+La versión release siempre usa la API publicada, `https://ojo-al-link.onrender.com/`. No necesita tu PC ni estar en la misma red.
+
 ### Por qué funciona con http
 
 Android bloquea las conexiones `http` sin cifrar. La versión debug las permite con `src/debug/res/xml/network_security_config.xml` para que puedas usar la API de tu PC. La versión release usa el archivo de `src/main`, que solo acepta HTTPS.
