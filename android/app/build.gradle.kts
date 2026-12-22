@@ -23,7 +23,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Dirección de la API. 10.0.2.2 es tu PC visto desde el emulador.
+        // Dirección de la API en debug. 10.0.2.2 es tu PC visto desde el emulador.
         // Para otra dirección, agrega ojoallink.apiUrl=... en gradle.properties (mira android/README.md).
         val apiUrl = providers.gradleProperty("ojoallink.apiUrl").getOrElse("http://10.0.2.2:8080/")
         buildConfigField("String", "API_BASE_URL", "\"$apiUrl\"")
@@ -31,6 +31,8 @@ android {
 
     buildTypes {
         release {
+            // La versión release siempre usa la API publicada, sin importar lo que diga gradle.properties.
+            buildConfigField("String", "API_BASE_URL", "\"https://ojo-al-link.onrender.com/\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

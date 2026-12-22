@@ -3,3 +3,8 @@
 build/
 local.properties
 captures/
+
+# Llaves de firma y APK: nunca se suben
+*.jks
+*.keystore
+/app/release/
