@@ -1,34 +1,31 @@
 package io.github.ivanarroyo28.ojoallink.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import io.github.ivanarroyo28.ojoallink.R
 
-// Set of Material typography styles to start with
+// Atkinson Hyperlegible se diseñó para no confundir letras parecidas (I, l y 1; O y 0).
+// Es justo el truco que usan los enlaces falsos. Licencia en android/licenses.
+val AtkinsonNext = FontFamily(
+    Font(R.font.atkinson_next_regular, FontWeight.Normal),
+    Font(R.font.atkinson_next_bold, FontWeight.Bold),
+    Font(R.font.atkinson_next_extrabold, FontWeight.ExtraBold),
+)
+
+val AtkinsonMono = FontFamily(
+    Font(R.font.atkinson_mono_regular, FontWeight.Normal),
+    Font(R.font.atkinson_mono_bold, FontWeight.Bold),
+)
+
+private val Default = Typography()
+
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displaySmall = Default.displaySmall.copy(fontFamily = AtkinsonNext, fontWeight = FontWeight.ExtraBold),
+    headlineMedium = Default.headlineMedium.copy(fontFamily = AtkinsonNext, fontWeight = FontWeight.ExtraBold),
+    titleMedium = Default.titleMedium.copy(fontFamily = AtkinsonNext, fontWeight = FontWeight.Bold),
+    bodyLarge = Default.bodyLarge.copy(fontFamily = AtkinsonNext),
+    bodyMedium = Default.bodyMedium.copy(fontFamily = AtkinsonNext),
+    labelLarge = Default.labelLarge.copy(fontFamily = AtkinsonNext, fontWeight = FontWeight.Bold),
 )
